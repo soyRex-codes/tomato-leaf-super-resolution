@@ -43,22 +43,44 @@ class RunLock:
 class Journal:
     def __init__(self,path:Path,schemas:dict[str,list[str]],counts:dict|None=None):
         self.streams={};self.writers={};self.counts={}
-        for name,fields in schemas.items():
-            file=path/f'{name}.csv'
-            if counts is not None:
+        if counts is not None:
+            if set(counts)!=set(schemas):raise ValueError('Checkpoint journal names differ')
+            retained={}
+            # Validate every log before changing any. A bad later log must not
+            # destroy the earlier files needed to diagnose or retry recovery.
+            for name,fields in schemas.items():
+                expected=counts[name]
+                if type(expected) is not int or expected<0:raise ValueError('Invalid checkpoint journal row count')
+                file=path/f'{name}.csv'
                 with file.open(newline='') as stream:
                     reader=csv.DictReader(stream)
                     if reader.fieldnames!=fields:raise ValueError('Journal schema differs')
                     rows=list(reader)
-                expected=counts[name]
                 if len(rows)<expected:raise RuntimeError('Checkpoint refers to missing durable log rows')
-                with file.open('w',newline='') as stream:
-                    writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows[:expected])
-                self.counts[name]=expected
-            else:self.counts[name]=0
-            stream=file.open('a',newline='');writer=csv.DictWriter(stream,fieldnames=fields)
-            if counts is None:writer.writeheader()
-            self.streams[name]=stream;self.writers[name]=writer
+                if any(set(row)!=set(fields) or any(value is None for value in row.values()) for row in rows[:expected]):
+                    raise ValueError('Incomplete durable journal row')
+                if len(rows)>expected:retained[name]=rows[:expected]
+            for name,rows in retained.items():
+                file=path/f'{name}.csv';temporary=None
+                try:
+                    with tempfile.NamedTemporaryFile(mode='w',newline='',dir=path,prefix=file.name+'.',suffix='.part',delete=False) as stream:
+                        temporary=Path(stream.name)
+                        writer=csv.DictWriter(stream,fieldnames=schemas[name]);writer.writeheader();writer.writerows(rows)
+                        stream.flush();os.fsync(stream.fileno())
+                    os.replace(temporary,file)
+                finally:
+                    if temporary is not None:temporary.unlink(missing_ok=True)
+        try:
+            for name,fields in schemas.items():
+                self.counts[name]=counts[name] if counts is not None else 0
+                stream=(path/f'{name}.csv').open('a',newline='')
+                self.streams[name]=stream
+                writer=csv.DictWriter(stream,fieldnames=fields)
+                if counts is None:writer.writeheader()
+                self.writers[name]=writer
+        except BaseException:
+            self.close()
+            raise
     def append(self,name:str,row:dict):
         self.writers[name].writerow(row);self.counts[name]+=1
     def sync(self):
@@ -70,9 +92,12 @@ class Journal:
 def publish_best(run:Path,relative:str|None):
     if relative is None:return
     destination=run/'best.pt'
-    with tempfile.NamedTemporaryFile(dir=run,suffix='.part',delete=False) as stream:
-        temporary=Path(stream.name)
-        with (run/relative).open('rb') as source:shutil.copyfileobj(source,stream)
-        stream.flush();os.fsync(stream.fileno())
-    try:os.replace(temporary,destination)
-    finally:temporary.unlink(missing_ok=True)
+    temporary=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=run,suffix='.part',delete=False) as stream:
+            temporary=Path(stream.name)
+            with (run/relative).open('rb') as source:shutil.copyfileobj(source,stream)
+            stream.flush();os.fsync(stream.fileno())
+        os.replace(temporary,destination)
+    finally:
+        if temporary is not None:temporary.unlink(missing_ok=True)

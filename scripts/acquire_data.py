@@ -119,5 +119,7 @@ if __name__ == '__main__':
         if args.dataset in (name, 'all'):
             records = fn()
             provenance = {'dataset': name, 'sources': records, 'revisions': {'plantvillage': PV, 'huggingface': HF, 'selfexsr': SR}, 'downloaded_at_unix': time.time()}
-            (ROOT / f'data/metadata/{name}_provenance.json').write_text(json.dumps(provenance, indent=2))
+            metadata = ROOT / f'data/metadata/{name}_provenance.json'
+            metadata.parent.mkdir(parents=True, exist_ok=True)
+            metadata.write_text(json.dumps(provenance, indent=2))
             print('Completed', name, flush=True)
