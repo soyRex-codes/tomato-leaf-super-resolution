@@ -1,0 +1,21 @@
+{
+  "task": "classification",
+  "num_classes": 8,
+  "seed": 42,
+  "epochs": 30,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "schedule": "cosine_to_1_percent",
+  "architecture": "resnet18",
+  "augmentation": true,
+  "dropout": 0.2,
+  "pretrained": true,
+  "class_mapping_sha256": "dd8def689a92646ebdad932d283b9329400f79f2094996a7cb4d772228549fdb",
+  "run_id": "B01",
+  "normalization": "imagenet",
+  "head_epochs": 5,
+  "finetune_epochs": 25,
+  "head_learning_rate": 0.001,
+  "backbone_learning_rate": 0.0001
+}

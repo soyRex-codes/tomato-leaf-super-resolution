@@ -1,0 +1,17 @@
+{
+  "task": "classification",
+  "num_classes": 8,
+  "seed": 42,
+  "epochs": 30,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "schedule": "cosine_to_1_percent",
+  "architecture": "shallow",
+  "augmentation": true,
+  "dropout": 0.2,
+  "pretrained": false,
+  "class_mapping_sha256": "dd8def689a92646ebdad932d283b9329400f79f2094996a7cb4d772228549fdb",
+  "run_id": "C02",
+  "normalization": "train_only"
+}

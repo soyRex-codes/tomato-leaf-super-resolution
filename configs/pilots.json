@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "purpose": "diagnostic only; no validation/test model selection",
+  "classifier": {"examples_per_class": 1, "max_steps": 300, "check_every": 10, "learning_rate": 0.003, "target_accuracy": 1.0, "target_cross_entropy": 0.05, "dropout": 0.0, "augmentation": false},
+  "super_resolution": {"patches": 2, "patch_size": 32, "max_steps": 1500, "check_every": 25, "learning_rate": 0.001, "max_mse": 0.001, "direct_loss_ratio": 0.1, "residual_loss_ratio": 0.75},
+  "resume": {"total_steps": 12, "interrupt_after": 5, "cpu_atol": 0.0, "mps_atol": 0.00001, "cuda_atol": 0.00001}
+}
