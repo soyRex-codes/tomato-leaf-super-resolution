@@ -6,6 +6,7 @@ The first maintenance review reproduced fresh-clone and recovery failures using 
 
 - DIV2K and benchmark-only acquisition create their own metadata directory before saving provenance. They no longer depend on running PlantVillage acquisition first.
 - The full experiment launcher supports the PNG data path without requiring the optional SR pixel cache. When a cache exists its manifest remains part of the queue contract.
+- Cache/PNG equality checks use synthetic fixtures and run in data-free CI. Full integration checks no longer require building a supposedly optional multi-GB pixel cache.
 - A queue outside the project is rejected on resume before the launcher opens logs or writes launch state. New-queue and resume arguments are mutually exclusive.
 - Recovery validates every journal and saved row count before trimming any file. Repaired logs are written to a temporary file, flushed, synced and atomically replaced. A failed write or replacement preserves the previous file; incomplete durable rows are rejected.
 - Failed best-checkpoint publication removes its temporary file and preserves the preceding published checkpoint.
