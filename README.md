@@ -71,7 +71,9 @@ The two panels use different axis ranges. They show the same 2,286 test photogra
 
 ## Quick start: inspect and test without downloading datasets
 
-Use **Python 3.11**. Python 3.12 is within the declared compatibility range; the recorded experiment used Python 3.11.14, PyTorch 2.4.0 and TorchVision 0.19.0.
+Use **Python 3.11** on macOS or Linux/WSL2. Native Windows is not supported because the training coordinator uses POSIX file locks. The maintained environment pins **PyTorch 2.15.0, TorchVision 0.29.2 and Pillow 13.0.0**. Python 3.12 remains within the declared range.
+
+The November 2026 measurements used Python 3.11.14, PyTorch 2.4.0 and TorchVision 0.19.0. They have not been rerun on the maintained environment. See [runtime profiles and historical reproduction](docs/RUNTIME.md); do not load untrusted checkpoints in the historical runtime.
 
 ```sh
 git clone https://github.com/soyRex-codes/tomato-leaf-super-resolution.git
@@ -84,7 +86,7 @@ python -m pytest -m 'not integration' -q
 python tools/check_publication.py
 ```
 
-The scientific unit tests do not need datasets, model downloads or a GPU. Full training and evaluation need acquired data and generated checkpoints; **no pretrained project checkpoint is bundled**.
+The scientific unit tests do not need datasets, model downloads or a GPU. CI also audits the pinned dependency lock; a passing audit checks known advisories and is not a guarantee that software is vulnerability-free. Full training and evaluation need acquired data and generated checkpoints; **no pretrained project checkpoint is bundled**.
 
 [Reproduction instructions](docs/REPRODUCING.md) cover acquisition, diagnostics, training, validation selection, release freezing and evaluation. Run the diagnostics on the backend you intend to use. Formal results were obtained on **Apple M4 / MPS, float32**; CUDA was not validated in that run.
 
@@ -108,5 +110,7 @@ These results concern controlled-background images and synthetic bicubic resolut
 This repository publishes the completed scientific implementation with a small set of result summaries and charts. Datasets, installed environments, checkpoints, raw predictions and generated training state remain external. The private Gradio testing interface is separate and is not included in this initial import.
 
 Changes follow **branch → pull request → review and passing checks → squash merge**. Address pre-merge review feedback on the same branch; open a new fix PR for problems found after merging. See [contributing](CONTRIBUTING.md).
+
+See [SECURITY.md](SECURITY.md) for checkpoint trust and dependency policy.
 
 Methods, libraries, pretrained references and data sources are credited in [THIRD_PARTY.md](THIRD_PARTY.md). Dataset and pretrained-weight terms remain with their upstream providers. Both team members are credited; this repository does not claim sole authorship or a new state-of-the-art architecture.

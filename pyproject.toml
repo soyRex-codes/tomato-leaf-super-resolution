@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=78.1.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,10 +7,10 @@ name = "tomato-cv"
 version = "0.1.0"
 description = "Reproducible tomato leaf classification and super-resolution experiments"
 requires-python = ">=3.11,<3.13"
-dependencies = ["torch==2.4.0", "torchvision==0.19.0", "numpy==1.26.4", "scipy==1.14.1", "Pillow==11.0.0", "scikit-image==0.24.0", "matplotlib==3.9.2"]
+dependencies = ["torch==2.15.0", "torchvision==0.29.2", "numpy==1.26.4", "scipy==1.14.1", "Pillow==13.0.0", "scikit-image==0.24.0", "matplotlib==3.9.2"]
 
 [project.optional-dependencies]
-test = ["pytest==8.3.3"]
+test = ["pytest==9.2.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

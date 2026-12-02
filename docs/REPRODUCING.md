@@ -6,7 +6,9 @@ The scientific implementation includes Python source, configurations and tests. 
 
 ## Environment
 
-Use Python 3.11 or 3.12. The tested Mac environment uses Python 3.11 and the exact package versions in `pyproject.toml` and `requirements-lock-macos.txt`. PyTorch 2.4.0 / torchvision 0.19.0 are the intended pair. A CUDA environment must use a matching official wheel build and pass its own diagnostics. Metal execution requires a process allowed to access the Mac GPU.
+Use Python 3.11 on macOS or Linux/WSL2. The maintained environment is specified in `pyproject.toml` and `requirements-lock-macos.txt`; it uses PyTorch 2.15.0 / TorchVision 0.29.2. These instructions create a new reproduction and do not assert that its scores equal the historical measurements.
+
+For the original PyTorch 2.4.0 / TorchVision 0.19.0 execution contract, use the original source commit and trusted original artifacts as described in [RUNTIME.md](RUNTIME.md). The historical checkpoint loader has known vulnerabilities; it is not the recommended default environment. CUDA and Metal must pass diagnostics on the runtime used; unit tests do not certify full GPU training.
 
 ```sh
 python3.11 -m venv .venv
