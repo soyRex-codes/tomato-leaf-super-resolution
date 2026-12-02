@@ -1,0 +1,51 @@
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.DS_Store
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+.aws/
+.ssh/
+.codex/
+
+# Acquired data and generated experiment state
+data/
+artifacts/
+final_deliverables/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.sqlite*
+*.db
+
+# Only curated, reviewed summaries are versioned
+results/*
+!results/summary/
